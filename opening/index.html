@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#15110e">
+<link rel="icon" href="../art/icon.png">
+<title>For Papi</title>
+<script src="../trail.js"></script>
+<script>/* a phone plays the film ready made; ?live, a tablet or a phone that could not play it draws it here */
+try { window.filmed = window.isPhone && Math.min(innerWidth, innerHeight) < 600 && !/[?&](still|live)\b/.test(location.search) && !sessionStorage.filmLive && !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.64002a"'); } catch { window.filmed = false; }</script>
+<script type="importmap">{"imports":{"three":"../lib/three.module.js","three/addons/":"../lib/addons/"}}</script>
+<script>/* everything the live film is made of, asked for at once */if (!window.filmed) document.write('<link rel="modulepreload" href="../lib/three.module.js"><link rel="modulepreload" href="./cut.js"><link rel="modulepreload" href="../lib/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="../kit.js"><link rel="modulepreload" href="../dadkitchen/room.js"><link rel="modulepreload" href="../dadkitchen/santa.js"><link rel="modulepreload" href="../mrcoffee/model.js"><link rel="modulepreload" href="../mrcoffee/bustelo.js"><link rel="modulepreload" href="./burst.js"><link rel="modulepreload" href="../lib/addons/geometries/RoundedBoxGeometry.js"><link rel="modulepreload" href="../lib/addons/environments/RoomEnvironment.js"><link rel="modulepreload" href="../steady.js"><link rel="modulepreload" href="../rivelia/geo.js"><link rel="modulepreload" href="../dadkitchen/shape.js"><link rel="modulepreload" href="../dadkitchen/paint.js"><link rel="modulepreload" href="../dadkitchen/beyond.js"><link rel="modulepreload" href="../e8/outside.js"><link rel="modulepreload" href="../e8/cm.js"><link rel="modulepreload" href="../e8/logo.js"><link rel="modulepreload" href="../e8/screen.js"><link rel="modulepreload" href="../c9/outside.js"><link rel="modulepreload" href="../c9/fold.js"><link rel="modulepreload" href="../c9/screen.js"><link rel="modulepreload" href="../kf6/outside.js"><link rel="modulepreload" href="../kf6/screen.js"><link rel="modulepreload" href="../philips/outside.js"><link rel="modulepreload" href="../philips/kit.js"><link rel="modulepreload" href="../philips/drinks.js"><link rel="modulepreload" href="../philips/inside.js"><link rel="modulepreload" href="../philips/fluids.js">');</script>
+<style>
+@font-face{font-family:Hanken;src:url(../art/hanken-grotesk.woff2) format('woff2');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;position:fixed;inset:0;overflow:hidden;background:#15110e;color:#fffaf0;font:500 17px/1.4 Hanken,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:24px;background:rgb(21 17 14/.42)}
+.card h1{margin:0;font-weight:800;font-size:clamp(44px,13vw,104px);line-height:.98;letter-spacing:-.03em;text-wrap:balance;text-shadow:0 3px 30px rgb(15 8 3/.6)}
+.card p{margin:0;min-height:1.4em;opacity:.9;text-shadow:0 1px 10px rgb(15 8 3/.8)}
+button{font:650 17px/1 Hanken,sans-serif;border:0;cursor:pointer;color:#241f1b;background:#fffaf0;border-radius:30px;min-height:56px;padding:0 30px;box-shadow:0 8px 30px rgb(15 8 3/.4)}
+button:active{filter:brightness(.92)}button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
+.quiet{background:rgb(20 14 10/.5);color:#fffaf0;min-height:44px;padding:0 18px;font-size:15px;box-shadow:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#skip{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}
+.end{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:0 16px;animation:up .6s both}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.sign{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 6.5vh);text-align:center;pointer-events:none;text-shadow:0 2px 22px rgb(20 10 4/.85),0 1px 4px rgb(20 10 4/.7)}
+.sign b,.sign span,.sign small{display:block}.sign b{font-weight:650;font-size:clamp(20px,5.8vw,34px)}
+.sign span{font-weight:850;font-size:clamp(64px,21vw,150px);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.sign small{font-weight:700;font-size:clamp(26px,7.4vw,44px);line-height:1.2}
+@media (min-aspect-ratio:1/1){.sign{left:4.5vw;right:auto;text-align:left;top:8vh}.sign b{font-size:3.2vh}.sign span{font-size:14vh}.sign small{font-size:max(22px,4.4vh)}}
+/* while he waits: a moka pot pours a cafecito, the cup slides off, the next one slides in. Every moving piece is its own HTML layer moved by transform and opacity, so it keeps going while the phone builds the 3D scene */
+.brew{position:relative;width:176px;height:132px;margin:0 auto}.brew>*{position:absolute}.brew svg{display:block;overflow:visible}
+.brew .pot{left:78px;top:0;width:84px;height:92px;transform-origin:16px 26px;animation:bpot 5s ease-in-out infinite;will-change:transform}
+.brew .run{left:63px;top:30px;width:5px;height:66px;border-radius:3px;background:#5b3218;transform-origin:50% 0;animation:brun 5s linear infinite;will-change:transform,opacity}
+.brew .cup{left:30px;top:78px;width:84px;height:50px;animation:bcup 5s ease-in-out infinite;will-change:transform,opacity}.brew .cup>*{position:absolute}
+.brew .in{left:8px;top:0;width:56px;height:42px;border-radius:5px 5px 24px 24px;overflow:hidden;background:#fffdf8;box-shadow:inset 0 0 0 2px #cfc4b4}.brew .in i{position:absolute;left:3px;right:3px;top:7px;bottom:3px;width:auto;height:auto;border-radius:0 0 21px 21px;background:linear-gradient(#c98a4b 0 6px,#4a2611 6px);transform:translateY(105%);animation:bin 5s linear infinite;will-change:transform}.brew .in i::after{content:none}
+.brew .ear{left:60px;top:7px;width:19px;height:20px;border:4px solid #e9dfd0;border-left:0;border-radius:0 12px 12px 0}.brew .dish{left:0;top:43px;width:74px;height:6px;border-radius:3px 3px 8px 8px;background:#e3d7c6}
+.brew .fog{left:48px;top:60px;width:7px;height:20px;border-radius:7px;background:rgb(190 178 163/.8);opacity:0;animation:bfog 5s ease-out infinite;will-change:transform,opacity}.brew .fog+.fog{left:66px;animation-delay:.22s}
+@keyframes bpot{0%,8%{transform:none}18%,56%{transform:translateX(-19px) rotate(-38deg)}68%,100%{transform:none}}
+@keyframes brun{0%,17%{transform:scaleY(0);opacity:1}21%,55%{transform:none;opacity:1}58%{transform:translateY(34px) scaleY(.4);opacity:1}60%,100%{transform:translateY(60px) scaleY(0);opacity:0}}
+@keyframes bin{0%,20%{transform:translateY(105%)}59%,90%{transform:none}90.1%,100%{transform:translateY(105%)}}
+@keyframes bcup{0%,80%{transform:none;opacity:1}89%{transform:translateX(70px);opacity:0}89.1%{transform:translateX(-60px);opacity:0}98%,100%{transform:none;opacity:1}}
+@keyframes bfog{0%,58%{transform:translateY(12px) scaleY(.5);opacity:0}66%{opacity:.75}80%,100%{transform:translateY(-16px) scaleY(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.brew *{animation:none!important}.brew .run{opacity:0}.brew .in i{transform:none!important}}
+#black{position:absolute;inset:0;background:#e9e2d8;opacity:0;pointer-events:none;transition:opacity .45s}
+@media (max-height:480px) and (orientation:landscape){.card{gap:10px;padding:10px 24px}.card h1{font-size:min(7.4vw,19vh);text-wrap:nowrap}.card .brew{height:92px;margin:0 auto;transform:scale(.7);transform-origin:50% 0;flex:none}.card button{min-height:48px;flex:none}.card p{flex:none}}
+</style>
+<body>
+<canvas id="c" aria-label="A short film in Dad's kitchen"></canvas>
+<div class="sign" id="sign" hidden><b></b><span></span><small>KitchenAid = 1.00×</small></div>
+<div class="card" id="card"><h1>Merry Christmas, Dad</h1><div class="brew" id="brew" aria-hidden="true"><i class="run"></i><div class="pot"><svg viewBox="0 0 84 92" width="84" height="92"><path d="M62 20c16-3 20 6 18 20l-3 16" fill="none" stroke="#6b5646" stroke-width="8" stroke-linecap="round"/><path d="M22 18h40l5 30H17l-1-17-14-7 4-5z" fill="#c3c7ca"/><path d="M30 18h12l1 30H29z" fill="#e6e9ea"/><path d="M18 18h46l-5-8H25z" fill="#9da3a8"/><rect x="37" y="1" width="10" height="10" rx="4" fill="#6b5646"/><rect x="15" y="48" width="54" height="7" rx="2" fill="#8c9297"/><path d="M19 55h46l6 33a3 3 0 0 1-3 4H16a3 3 0 0 1-3-4z" fill="#b2b7bb"/><path d="M30 55h13l2 37H27z" fill="#dadddf"/></svg></div><i class="fog"></i><i class="fog"></i><div class="cup"><div class="dish"></div><div class="ear"></div><div class="in"><i></i></div></div></div><button id="play">Open your present</button><p id="note">Getting it ready…</p></div>
+<button class="quiet" id="skip" hidden>Skip</button>
+<div class="end" id="end" hidden><button id="go">Take a look inside</button><button class="quiet" id="again">Play it again</button></div>
+<div id="black"></div>
+<script src="./phone.js"></script>
+<script>
+/* the button works from the first moment: a tap is remembered, wakes the sound, and the film starts as soon as it is ready */
+if (!/[?&]still/.test(location.search)) document.getElementById('play').addEventListener('click', () => {
+  if (window.ready || window.early) return; window.early = true;
+  try { navigator.audioSession.type = 'playback'; } catch {}
+  try { window.ac ||= new (window.AudioContext || window.webkitAudioContext)(); window.ac.resume(); } catch {}
+  document.getElementById('play').hidden = true; document.getElementById('note').textContent = 'Here it comes…';
+});
+</script>
+<script type="module">
+const { createCut } = window.filmed ? await new Promise(() => {}) : await import('./cut.js');
+const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), as = q.get('as'), still = q.has('still'), phone = window.isPhone;
+const ctx = still ? null : (window.ac ||= new (window.AudioContext || window.webkitAudioContext)()), sound = still ? null : fetch('./film.mp3').then((r) => r.arrayBuffer()).then((b) => new Promise((ok, no) => ctx.decodeAudioData(b, ok, no))).catch((e) => (window.trail('no sound: ' + e), null));
+/* a phone short of memory can drop the 3D picture. The page opens again on the same present, or on its last picture if the number had already fallen; after three times it goes on to the machine */
+const kept = { get: () => { try { return JSON.parse(sessionStorage.film || '{}'); } catch { return {}; } }, put: (v) => { try { sessionStorage.film = JSON.stringify(v); return true; } catch { return false; } } }, back = kept.get();
+let past = false, stop = () => {};
+if (!still) $('c').addEventListener('webglcontextlost', (e) => {
+  e.preventDefault(); stop(); const n = (kept.get().lost || 0) + 1; window.trail('picture lost', { n, past }); $('card').hidden = $('brew').hidden = $('note').hidden = false; $('play').hidden = $('skip').hidden = $('end').hidden = sign.hidden = true; $('note').textContent = 'Getting it ready…'; $('c').style.visibility = 'hidden';
+  const again = () => { if (document.hidden) return document.addEventListener('visibilitychange', again, { once: true }); if (n > 3 || !kept.put({ lost: n, past })) location.replace('../?film=seen' + (as ? '&as=' + as : '')); else location.reload(); }; setTimeout(again, 300);
+});
+const sign = $('sign'), [who, price, base] = sign.children, times = (n) => n.toFixed(2) + '×';
+const film = await createCut({ canvas: $('c'), phone, dpr: +(q.get('dpr') || 2), keep: still, tell: (n) => { if (!window.ready) $('note').textContent = `${window.early ? 'Here it comes' : 'Getting it ready'}… ${Math.min(95, 30 + n * 2)}%`; } });
+const write = (f) => { const g = film.sign(f); sign.hidden = !g; if (!g) return; who.textContent = g.name + ' price'; price.textContent = times(g.shown); base.hidden = g.i > 0; sign.style.opacity = g.fade; price.style.transform = `scale(${1 + 0.16 * g.hit})`; };
+window.frame = (f) => { const r = film.frame(f); write(f); return r; }; window.cut = film;
+if (still) { $('card').hidden = true; await film.ready; window.ready = true; } else {
+  window.trail('film built'); film.title();
+  try { navigator.audioSession.type = 'playback'; } catch {} /* an iPhone on silent still plays the film's sound */
+  $('note').textContent = window.early ? 'Here it comes… 30%' : 'Getting it ready… 30%'; await film.warm(); film.title(); const buf = await sound; window.trail('film ready', { steps: performance.getEntriesByType('measure').map((m) => m.name + ' ' + Math.round(m.duration)).join(', '), kinds: film.renderer.info.programs.length }); $('note').textContent = 'Turn your sound on'; $('play').hidden = false; $('brew').hidden = true; window.ready = true;
+  setTimeout(() => kept.put({}), 120000); if (back.past) { past = true; $('card').hidden = true; film.pace(0); window.frame(film.length); $('end').hidden = false; }
+  let src = null, t0 = 0, run = false, turn = 0, level = 0, last = 0, gaps = [];
+  const now = () => (buf && ctx.state === 'running' ? ctx.currentTime - (ctx.outputLatency || 0) : performance.now() / 1000), clock = { by: 'none' };
+  const hush = () => { try { src && src.stop(); } catch {} src = null; };
+  function start() {
+    hush(); $('card').hidden = true; $('end').hidden = true; $('skip').hidden = false; film.pace(level); const mine = ++turn, begin = () => { if (mine !== turn) return; if (buf) { src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination); t0 = ctx.currentTime + 0.06; src.start(t0); } else t0 = performance.now() / 1000; run = true; past = false; last = performance.now(); gaps = []; setTimeout(ahead, 3000); requestAnimationFrame(tick); window.trail('film started'); };
+    ctx.resume().then(begin, begin);
+  }
+  function tick(n) {
+    if (!run) return; const gap = n - last; last = n; if (gap > 0 && gap < 400) { gaps.push(gap); steady(gap); }
+    const f = Math.max(0, now() - t0); window.frame(Math.min(f, film.length)); past = f > film.AT.win + 3.3; if (f >= film.length) return over('film ended'); requestAnimationFrame(tick);
+  }
+  /* less sharp only when that makes it faster: a phone saving its battery holds every page at 24 to 30 pictures a second, however little there is to draw */
+  let batch = [], before = 0, trying = false, settled = false;
+  function steady(gap) {
+    if (settled || batch.push(gap) < 40) return; const m = batch.sort((a, b) => a - b)[20]; batch = [];
+    if (trying) { trying = false; if (m > before * 0.86) { settled = true; film.pace(--level); return; } }
+    if (m > 24 && level < 3) { before = m; trying = true; film.pace(++level); }
+  }
+  function over(what) { run = false; past = true; turn++; const g = [...gaps].sort((a, b) => a - b); window.trail(what, { frames: g.length, middle: Math.round(g[g.length >> 1] || 0), worst: Math.round(g[Math.floor(g.length * 0.98)] || 0), level }); $('skip').hidden = true; $('end').hidden = false; }
+  stop = () => { run = false; turn++; hush(); };
+  /* while the film plays, the machine page's own files arrive quietly, one after the other */
+  const AHEAD = 'words.js show.js lib/addons/controls/OrbitControls.js lib/addons/loaders/RGBELoader.js far.js e8/inside.js e8/fluids.js rivelia/index.js rivelia/outside.js rivelia/inside.js rivelia/fluids.js rivelia/steps.js rivelia/screen.js rivelia/words.js c9/index.js c9/inside.js c9/fluids.js c9/words.js kf6/index.js kf6/inside.js kf6/fluids.js kf6/words.js philips/words.js ' + (phone ? 'art/room-half.hdr art/room-half.jpg art/counter-diff-half.jpg art/counter-nor_gl-half.jpg' : 'art/room.hdr art/room.jpg art/counter-diff.jpg art/counter-nor_gl.jpg');
+  let sent = false; async function ahead() { if (sent) return; sent = true; for (const f of AHEAD.split(' ')) { if (!run && past === false) { sent = false; return; } try { await (await fetch('../' + f, { priority: 'low' })).arrayBuffer(); } catch {} } }
+  function leave() { run = false; turn++; hush(); $('black').style.opacity = 1; setTimeout(() => { location.href = '../?film=seen' + (as ? '&as=' + as : ''); }, 460); }
+  $('play').onclick = start; $('again').onclick = start; $('skip').onclick = () => { hush(); window.frame(film.length); over('film skipped'); }; $('go').onclick = leave;
+  if (window.early && !back.past) start();
+  addEventListener('resize', () => { if (run) return; if ($('card').hidden) window.frame(film.length); else film.title(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) ctx.suspend(); else if (run) ctx.resume(); });
+}
+</script>
+</body>
+</html>
